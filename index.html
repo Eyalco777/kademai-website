@@ -975,6 +975,15 @@
   .new-pill:hover .new-pill-arrow{ transform:translateX(3px); }
   .new-pill-short{ display:none; }
   @media (max-width:520px){ .new-pill-long{ display:none; } .new-pill-short{ display:inline; } }
+  /* Hebrew workspace mock: wider, single-line chat history */
+  .chat-mock-sidebar.he-history{ width:44%; flex-shrink:0; min-width:0; padding:0.6rem 0.5rem; }
+  .he-history .chat-mock-sidebar-header{ gap:0.3rem; }
+  .he-history .chat-mock-sidebar-title{ white-space:nowrap; }
+  .he-history .chat-mock-history-title{ white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .he-history .chat-mock-history-meta{ white-space:nowrap; }
+  .he-history + .chat-mock-main{ min-width:0; }
+  .he-history + .chat-mock-main .chat-mock-welcome-block{ padding:1rem 0.6rem; }
+  @media (min-width:1024px){ .chat-mock-sidebar.he-history{ width:42%; } }
   .chat-mock-voice{ width:1.5rem; height:1.5rem; border-radius:0.3rem; background:white; border:1px solid var(--line); display:flex; align-items:center; justify-content:center; flex-shrink:0; }
   /* VOICE SECTION */
   .voice-mocks{ display:flex; gap:1.25rem; align-items:center; justify-content:center; flex-wrap:wrap; margin-bottom:1.5rem; }
@@ -2908,7 +2917,7 @@
               </span>
             </div>
             <div class="app-mock-body">
-              <div class="chat-mock-sidebar" style="border-right:none; border-left:1px solid var(--line);">
+              <div class="chat-mock-sidebar he-history" style="border-right:none; border-left:1px solid var(--line);">
                 <div class="chat-mock-sidebar-header">
                   <p class="chat-mock-sidebar-title">היסטוריית צ'אט</p>
                   <div class="chat-mock-sidebar-collapse">
@@ -2925,8 +2934,7 @@
                 </div>
                 <div class="chat-mock-history-item">
                   <p class="chat-mock-history-title">חיתוך מחרוזות בפייתון</p>
-                  <p class="chat-mock-history-meta">4 הודעות</p>
-                  <p class="chat-mock-history-date">18/6/2026</p>
+                  <p class="chat-mock-history-meta">4 הודעות &middot; 18/6/2026</p>
                   <div class="chat-mock-history-tags">
                     <span class="chat-mock-history-tag">למבחנים</span>
                     <span class="chat-mock-history-tag">תרגול</span>
@@ -2934,8 +2942,7 @@
                 </div>
                 <div class="chat-mock-history-item">
                   <p class="chat-mock-history-title">הגבלת היקף העוזר לקורס</p>
-                  <p class="chat-mock-history-meta">6 הודעות</p>
-                  <p class="chat-mock-history-date">15/6/2026</p>
+                  <p class="chat-mock-history-meta">6 הודעות &middot; 15/6/2026</p>
                 </div>
               </div>
               <div class="chat-mock-main">
