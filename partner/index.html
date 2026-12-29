@@ -321,7 +321,7 @@ footer a:hover{color:var(--brand-blue);}
 <section class="bottom-cta grain">
   <div class="wrap">
     <h2>Fall 2027 onboarding is limited to 3 institutions</h2>
-    <a class="cta-btn" href="#partnerForm" onclick="document.querySelector('#partnerForm input[name=fullName]').focus();">Request Pilot Details</a>
+    <a class="cta-btn" href="#partnerForm" onclick="return goToPilotForm(event);">Request Pilot Details</a>
     <p class="bottom-alt">Want the full picture first? <a href="https://akademai.ai">Explore the platform at akademai.ai</a></p>
   </div>
 </section>
@@ -463,5 +463,26 @@ footer a:hover{color:var(--brand-blue);}
 })();
 </script>
 
+<script>
+// Bottom CTA: scroll to the top of the page (header, eyebrow and form all visible),
+// or on stacked phone layouts to the top of the form card; then focus without jumping.
+function goToPilotForm(e){
+  if (e) e.preventDefault();
+  var card = document.querySelector('.form-card');
+  var y = 0;
+  if (card) {
+    var r = card.getBoundingClientRect();
+    var cardTop = r.top + window.pageYOffset;
+    if (cardTop + r.height > window.innerHeight) y = Math.max(0, cardTop - 16);
+  }
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  window.scrollTo({ top: y, behavior: reduce ? 'auto' : 'smooth' });
+  setTimeout(function(){
+    var f = document.querySelector('#partnerForm input[name=fullName]');
+    if (f) { try { f.focus({ preventScroll: true }); } catch (err) { f.focus(); } }
+  }, reduce ? 0 : 700);
+  return false;
+}
+</script>
 </body>
 </html>
